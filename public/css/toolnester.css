@@ -1,0 +1,241 @@
+/* ToolNester — extracted design system from reference HTML.
+ * Source of truth for visual identity (colors, glass, blobs, cards).
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+/* ---------- Glass / Hero ---------- */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.dark .glass-effect { background: rgba(15, 23, 42, 0.85); }
+
+.gradient-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+}
+.gradient-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.3) 0%, rgba(79, 70, 229, 0.3) 100%);
+  animation: gradient-shift 8s ease infinite;
+}
+@keyframes gradient-shift {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.6; }
+}
+
+/* ---------- Cards ---------- */
+.card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.card-hover:hover { transform: translateY(-8px); }
+.dark  .card-hover:hover { box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.6); }
+.light .card-hover:hover { box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.15); }
+
+.tool-card {
+  border-left: 4px solid transparent;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.tool-card::before {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+.tool-card:hover::before { left: 100%; }
+.tool-card:hover { border-left-color: #7c3aed; }
+.dark .tool-card { background-color: #1e293b; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky; top: 90px;
+  height: fit-content;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 10px; }
+
+.category-item {
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+.category-item:hover {
+  background: rgba(124, 58, 237, 0.1);
+  border-left-color: #7c3aed;
+  transform: translateX(5px);
+}
+.category-item.active {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.15) 0%, transparent 100%);
+  border-left-color: #7c3aed;
+  font-weight: 700;
+}
+.dark .category-item.active {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.25) 0%, transparent 100%);
+}
+
+/* ---------- Floating Blobs ---------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.3;
+  animation: blob-move 20s infinite;
+}
+@keyframes blob-move {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(20px, -20px) scale(1.1); }
+  50%      { transform: translate(-20px, 20px) scale(0.9); }
+  75%      { transform: translate(20px, 20px) scale(1.05); }
+}
+
+/* ---------- Tool icon ---------- */
+.tool-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.tool-card:hover .tool-icon { transform: scale(1.1) rotate(5deg); }
+
+.pulse-glow { animation: pulse-glow 2s infinite; }
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px  rgba(124, 58, 237, 0.5); }
+  50%      { box-shadow: 0 0 25px rgba(124, 58, 237, 0.9); }
+}
+
+.hero-image { position: relative; animation: float 6s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-20px); }
+}
+
+.tag-badge {
+  display: inline-flex; align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem; font-weight: 600;
+  transition: all 0.3s ease;
+}
+.tag-badge:hover { transform: scale(1.05); }
+
+.scroll-fade {
+  opacity: 0; transform: translateY(30px);
+  animation: scroll-fade-in 0.6s ease forwards;
+}
+@keyframes scroll-fade-in { to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- Grid / List view ---------- */
+.tools-grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.tools-list-view .tool-card { display: flex; flex-direction: row; align-items: center; }
+.tools-list-view .tool-card .tool-icon { margin-right: 1rem; flex-shrink: 0; }
+.tools-list-view .tool-card .tool-content { flex: 1; }
+
+/* ---------- Scroll to top ---------- */
+.scroll-to-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 3.5rem; height: 3.5rem;
+  background: #7c3aed; color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; visibility: hidden;
+  transition: all 0.3s ease; z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.scroll-to-top.visible { opacity: 1; visibility: visible; }
+.scroll-to-top:hover { background: #6d28d9; transform: translateY(-3px); }
+
+/* ---------- View toggle ---------- */
+.view-toggle { display: flex; border-radius: 0.75rem; overflow: hidden; border: 1px solid #e2e8f0; }
+.dark .view-toggle { border-color: #334155; }
+.view-toggle button { padding: 0.5rem 1rem; background: transparent; border: none; cursor: pointer; transition: all 0.3s ease; }
+.view-toggle button.active { background: #7c3aed; color: white; }
+.light .view-toggle button:not(.active) { background: white; }
+.dark  .view-toggle button:not(.active) { background: #1e293b; color: #cbd5e1; }
+
+/* ---------- Hero stats ---------- */
+.hero-stats { display: flex; justify-content: space-between; max-width: 400px; margin-top: 2rem; }
+.hero-stat { text-align: center; padding: 0 1rem; }
+.hero-stat-value { font-size: 2rem; font-weight: 800; color: white; line-height: 1; }
+.hero-stat-label { font-size: 0.875rem; color: rgba(255, 255, 255, 0.8); margin-top: 0.25rem; }
+
+/* ---------- Mobile drawer / sidebar ---------- */
+.mobile-categories-toggle {
+  display: none; width: 100%;
+  justify-content: space-between; align-items: center;
+  padding: 1rem; background: white; border-radius: 0.75rem;
+  margin-bottom: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.dark .mobile-categories-toggle { background: #1e293b; }
+
+.mobile-sidebar {
+  position: fixed; top: 0; left: 0;
+  width: 280px; height: 100%;
+  background: white; z-index: 60;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto; box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+.dark .mobile-sidebar { background: #1e293b; }
+.mobile-sidebar.open { transform: translateX(0); }
+.mobile-sidebar-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.5); z-index: 50;
+  opacity: 0; visibility: hidden;
+  transition: all 0.3s ease;
+}
+.mobile-sidebar-overlay.open { opacity: 1; visibility: visible; }
+
+@media (max-width: 1024px) {
+  .sidebar { display: none; }
+  .mobile-categories-toggle { display: flex; }
+}
+@media (max-width: 768px) {
+  .gradient-bg { min-height: auto; padding: 3rem 0; }
+  .hero-image { display: none; }
+  .tools-grid-view { grid-template-columns: 1fr; }
+  .tools-list-view .tool-card { flex-direction: column; align-items: flex-start; }
+  .tools-list-view .tool-card .tool-icon { margin-bottom: 1rem; margin-right: 0; }
+  .scroll-to-top { bottom: 1rem; right: 1rem; }
+  .hero-stats { flex-direction: column; gap: 1rem; }
+  .hero-stat { padding: 0; }
+  .view-toggle { display: none; }
+}
+
+/* ---------- Accessibility ---------- */
+.touch-target { min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- Loading spinner (used by Livewire wire:loading) ---------- */
+.loading-spinner {
+  display: inline-block; width: 20px; height: 20px;
+  border: 3px solid rgba(255, 255, 255, .3);
+  border-radius: 50%; border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Dark mode toggle (checkbox) ---------- */
+.toggle-checkbox:checked { right: 0; border-color: #7c3aed; }
+.toggle-checkbox:checked + .toggle-label { background-color: #7c3aed; }
