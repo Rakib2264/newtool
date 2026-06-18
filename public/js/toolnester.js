@@ -1,6 +1,4 @@
-/* ToolNester — front-end interactions (Alpine + vanilla, Livewire-friendly).
- * Re-binds after Livewire morphs so filter/grid/dark-mode keep working on SPA navigation.
- */
+ 
 (function () {
   'use strict';
 
