@@ -5,64 +5,77 @@
 
     @include('partials._tool-seo', ['tool' => $tool])
 
-    {{-- Tool Details Hero Section --}}
-    <section class="tool-details-hero bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800 text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                <div class="text-white z-10">
-                    <div class="flex items-center mb-4">
-                        <div
-                            class="tool-icon bg-white/20 backdrop-blur-lg shadow-lg mr-4 w-16 h-16 rounded-2xl flex items-center justify-center">
-                            <i class="fas {{ $tool['icon'] ?? 'fa-tools' }} text-white text-3xl"></i>
-                        </div>
-                        <span class="tag-badge bg-white/20 backdrop-blur-lg text-white px-4 py-2 rounded-full">
-                            {{ $tool['category'] ?? 'Tool' }}
-                        </span>
-                    </div>
-                    <h1 class="text-4xl md:text-5xl font-black mb-4">{{ $tool['name'] }}</h1>
-                    <p class="text-xl mb-6 opacity-90">
-                        {{ $tool['description'] ?? 'Powerful tool for your daily tasks' }}</p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="tag-badge bg-white/20 backdrop-blur-lg text-white">
-                            <i class="fas fa-star text-yellow-300 mr-1"></i> {{ $tool['rating'] ?? '4.8' }} Rating
-                        </span>
-                        <span class="tag-badge bg-white/20 backdrop-blur-lg text-white">
-                            <i class="fas fa-user mr-1"></i> {{ number_format($tool['usage_count'] ?? 12500) }} Users
-                        </span>
-                        <span class="tag-badge bg-white/20 backdrop-blur-lg text-white">
-                            <i class="fas fa-clock mr-1"></i> Instant Results
-                        </span>
-                    </div>
-                    <div class="flex space-x-4">
-                        <a href="#tool-section" data-tab-link="tool"
-                            class="px-8 py-3 bg-white text-purple-600 rounded-xl font-bold hover:shadow-lg transition-all duration-300 hover:scale-105 transform">
-                            Use Tool Now
-                        </a>
-                    </div>
-                </div>
+    {{--
+        Hero — redesigned.
 
-                <div class="relative z-10 flex justify-center">
-                    <div
-                        class="tool-container w-full max-w-md p-6 shadow-2xl bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl">
-                        <h3 class="text-white text-xl font-bold mb-4 text-center">{{ $tool['name'] }}</h3>
-                        <div class="bg-white/20 backdrop-blur-lg rounded-xl p-6 text-white text-center">
-                            <i class="fas {{ $tool['icon'] ?? 'fa-tools' }} text-6xl mb-4"></i>
-                            <p class="text-lg">Ready to use</p>
-                            <p class="text-sm opacity-80">Click below to get started</p>
-                            <a href="#tool-section" data-tab-link="tool"
-                                class="inline-block mt-4 px-6 py-3 bg-white text-purple-600 rounded-lg font-bold hover:shadow-lg transition-all duration-300">
-                                Launch Tool
-                            </a>
-                        </div>
-                    </div>
+        What changed and why:
+        - Removed the floating "tool-container" card. It only restated the
+          tool name and a generic "click to use" line already said by the
+          H1 and the CTA — pure redundancy competing with the headline.
+        - The icon is now the signature element: large, on an offset white
+          plate, slightly overlapping the headline baseline. It reads like
+          a mark, not a generic badge.
+        - Rating / usage are no longer three equal-weight pill badges (which
+          flatten hierarchy — nothing reads as more important than anything
+          else). They're now a single quiet caption line under the CTA,
+          sized and weighted to support, not compete.
+        - One warm accent (amber, already used for the star) is the only
+          warm note against the cool purple gradient — deliberate contrast
+          instead of an all-purple wash.
+        - Single column, generous vertical rhythm, no second card to scan.
+    --}}
+    <section class="relative overflow-hidden bg-gradient-to-br from-purple-700 via-purple-700 to-indigo-900 text-white">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+
+            {{-- Eyebrow: category, quiet and small --}}
+            <div class="flex items-center gap-2 mb-6">
+                <span class="text-xs font-semibold uppercase tracking-widest text-purple-200">
+                    {{ $tool['category'] ?? 'Tool' }}
+                </span>
+                <span class="w-1 h-1 rounded-full bg-purple-300/60"></span>
+                <span class="text-xs font-medium text-purple-200/80">Free &middot; No signup</span>
+            </div>
+
+            {{-- Icon mark + headline, icon overlaps the baseline slightly --}}
+            <div class="flex items-start gap-5 mb-5">
+                <div class="hero-icon-plate flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white shadow-xl flex items-center justify-center -rotate-3">
+                    <i class="fas {{ $tool['icon'] ?? 'fa-tools' }} text-purple-700 text-2xl sm:text-3xl rotate-3"></i>
+                </div>
+                <h1 class="flex-1 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight pt-1">
+                    {{ $tool['name'] }}
+                </h1>
+            </div>
+
+            {{-- Single supporting line — not a repeat of the name --}}
+            <p class="text-lg sm:text-xl text-purple-100/90 max-w-2xl mb-9 leading-relaxed">
+                {{ $tool['short_description'] ?? ($tool['description'] ?? 'Get an instant result, right in your browser.') }}
+            </p>
+
+            {{-- CTA + quiet caption stat line, not competing badges --}}
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="#tool-section" data-tab-link="tool"
+                    class="inline-flex items-center gap-2 px-7 py-3.5 bg-amber-400 text-purple-900 rounded-xl font-bold hover:bg-amber-300 hover:shadow-lg transition-all duration-200">
+                    Use {{ $tool['name'] }}
+                    <i class="fas fa-arrow-right text-sm"></i>
+                </a>
+
+                <div class="flex items-center gap-3 text-sm text-purple-200/80">
+                    <span class="inline-flex items-center gap-1">
+                        <i class="fas fa-star text-amber-400"></i>
+                        {{ $tool['rating'] ?? '4.8' }}
+                    </span>
+                    <span class="w-1 h-1 rounded-full bg-purple-300/40"></span>
+                    <span>{{ number_format($tool['usage_count'] ?? 12500) }} uses</span>
+                    <span class="w-1 h-1 rounded-full bg-purple-300/40"></span>
+                    <span>Instant results</span>
                 </div>
             </div>
         </div>
 
-        <div class="blob bg-purple-300 w-72 h-72 -top-24 -left-24 absolute rounded-full filter blur-60 opacity-30">
-        </div>
-        <div class="blob bg-pink-300 w-96 h-96 -bottom-24 -right-24 absolute rounded-full filter blur-60 opacity-30">
-        </div>
+        {{-- Ambient texture stays, but quieter and pushed to the edges so it
+             frames rather than competes with the content above. --}}
+        <div class="blob bg-purple-400 w-72 h-72 -top-24 -left-24 absolute rounded-full filter blur-60 opacity-20"></div>
+        <div class="blob bg-amber-300 w-80 h-80 -bottom-32 -right-20 absolute rounded-full filter blur-60 opacity-10"></div>
     </section>
 
     {{-- Tool Navigation Tabs --}}
@@ -440,7 +453,6 @@
             position: absolute;
             border-radius: 50%;
             filter: blur(60px);
-            opacity: 0.3;
             animation: blob-move 20s infinite;
         }
 
@@ -462,6 +474,14 @@
             75% {
                 transform: translate(20px, 20px) scale(1.05);
             }
+        }
+
+        .hero-icon-plate {
+            transition: transform 0.3s ease;
+        }
+
+        .hero-icon-plate:hover {
+            transform: rotate(0deg) scale(1.05);
         }
 
         .step-indicator {
@@ -512,6 +532,16 @@
         [x-cloak] {
             display: none !important;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .blob {
+                animation: none;
+            }
+
+            .hero-icon-plate {
+                transition: none;
+            }
+        }
     </style>
 
     <script>
@@ -528,7 +558,7 @@
                 tab.addEventListener('click', () => activateTab(tab.dataset.tab));
             });
 
-            // Hero buttons / "Launch Tool" link into the Use Tool tab specifically,
+            // Hero "Use Tool" link jumps into the Use Tool tab specifically,
             // instead of relying on default anchor scrolling alone.
             document.querySelectorAll('[data-tab-link]').forEach(link => {
                 link.addEventListener('click', (e) => {
